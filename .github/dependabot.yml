@@ -15,6 +15,10 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
+    # Stay on Java 25, the long-term support version. These tags still get patch releases
+    ignore:
+      - dependency-name: maven
+      - dependency-name: eclipse-temurin
   - package-ecosystem: docker
     directory: /chat-ui
     schedule:
