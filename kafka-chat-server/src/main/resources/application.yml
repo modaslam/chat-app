@@ -1,23 +1,24 @@
 server:
-   port: 50000
-              
----
+  port: 50000
 
 spring:
-   profiles:
-      active: dev
-                       
----
+  application:
+    name: kafka-chat-server
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        # Fail a send after a few seconds instead of a minute when Kafka is down
+        max.block.ms: 5000
+    consumer:
+      # Every server instance gets its own group, so each one receives every
+      # message and can pass it on to the browsers connected to it
+      group-id: chat-${random.uuid}
+      auto-offset-reset: latest
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+      properties:
+        spring.json.trusted.packages: com.gitlab.modaslam.kafka_chat_server
 
-spring:
-   profiles: uat
-             
----
-
-spring:
-   profiles: sit
-
----
-
-spring:
-   profiles: prod
+chat:
+  topic: chat-messages
