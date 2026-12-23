@@ -1,0 +1,24 @@
+:root {
+  --page: #f3f5f4;
+  --surface: #ffffff;
+  --line: #dce1df;
+  --text: #1b211f;
+  --text-soft: #5a6661;
+  --own: #d3e8de;
+  --problem: #a8321f;
+}
+
+:root[data-mantine-color-scheme='dark'] {
+  --page: #151817;
+  --surface: #1f2322;
+  --line: #303634;
+  --text: #e8ecea;
+  --text-soft: #9ba7a2;
+  --own: #1d4a3a;
+  --problem: #ff9a87;
+}
+
+body {
+  background: var(--page);
+  color: var(--text);
+}
